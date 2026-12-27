@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic[email]
+pyjwt
+argon2-cffi
+pytest
+httpx
+pyotp
+cryptography
+segno
+python-dotenv
+psycopg[binary]
