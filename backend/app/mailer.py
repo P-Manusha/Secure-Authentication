@@ -7,13 +7,13 @@ import urllib.request
 
 def send_email(to: str, subject: str, body: str) -> None:
     key = os.getenv("BREVO_API_KEY")
-    if not key:  # development: read the code in the backend terminal
+    if not key:  
         print(f"\n--- EMAIL to {to}: {subject} ---\n{body}\n", flush=True)
         return
     payload = {"sender": {"name": "SecureAuth", "email": os.environ["MAIL_FROM"]},
                "to": [{"email": to}], "subject": subject, "textContent": body}
     link = re.search(r"https?://\S+", body)
-    if link:  # add a clickable button to the HTML version
+    if link: 
         url = html.escape(link.group())
         text = html.escape(body[:link.start()]).replace("\n", "<br>")
         payload["htmlContent"] = (f'<p>{text}</p><p><a href="{url}" style="background:#4f46e5;'
