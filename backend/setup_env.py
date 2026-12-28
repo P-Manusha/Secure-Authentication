@@ -1,4 +1,3 @@
-"""Creates backend/.env once with permanent local secrets."""
 import secrets
 from pathlib import Path
 
