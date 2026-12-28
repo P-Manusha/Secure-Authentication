@@ -65,17 +65,17 @@ SENT = {"message": "If the address is eligible, a code has been sent"}
 
 @app.post("/api/register", status_code=202, dependencies=LIMITED)
 def register(data: RegisterIn, request: Request, tasks: BackgroundTasks, db: Session = Depends(get_db)):
-    password_hash = hasher.hash(data.password)  # same work for every email
+    password_hash = hasher.hash(data.password)  
     user = find_user(db, data.email)
     if user is None:
         user = User(email=data.email)
         db.add(user)
-    if not user.is_verified:  # never touch a verified account
+    if not user.is_verified: 
         user.name = data.name
         user.password_hash = password_hash
         try:
             db.commit()
-        except IntegrityError:  # two registrations raced
+        except IntegrityError: 
             db.rollback()
             return SENT
         audit(db, request, user.id, "Registration submitted")
@@ -86,8 +86,6 @@ def register(data: RegisterIn, request: Request, tasks: BackgroundTasks, db: Ses
 @app.post("/api/verify", dependencies=LIMITED)
 def verify(data: VerifyIn, request: Request, db: Session = Depends(get_db)):
     user = find_user(db, data.email)
-    # The password is required too, so nobody can verify an account
-    # that someone else created with their email address.
     if (user is None or user.is_verified
             or not use_code(db, user, "verify", data.code,
                             lambda: verify_password(user.password_hash, data.password))):
@@ -120,10 +118,10 @@ def reset(data: ResetIn, request: Request, db: Session = Depends(get_db)):
     if user is None or not use_code(db, user, "reset", data.code):
         raise HTTPException(400, "Invalid or expired code")
     user.password_hash = hasher.hash(data.password)
-    user.token_version += 1  # old access tokens stop working
+    user.token_version += 1  
     user.failed_attempts = 0
     user.locked_until = None
-    revoke(db, LoginSession.user_id == user.id)  # also commits
+    revoke(db, LoginSession.user_id == user.id) 
     audit(db, request, user.id, "Password reset", alert=True)
     return {"message": "Password changed. Log in."}
 
@@ -143,7 +141,6 @@ def login(data: LoginIn, request: Request, response: Response,
         raise invalid
 
     def fail(status: str, error: HTTPException):
-        # Increment inside the database so parallel requests cannot lose counts.
         attempts = db.scalar(
             update(User).where(User.id == user.id)
             .values(failed_attempts=User.failed_attempts + 1)
@@ -172,7 +169,7 @@ def login(data: LoginIn, request: Request, response: Response,
         record_login(db, request, user.id, "unverified")
         raise HTTPException(403, "Verify your email first")
     if user.email == os.getenv("ADMIN_EMAIL", "").lower() and user.role != "admin":
-        user.role = "admin"  # first admin on a live server, no terminal needed
+        user.role = "admin"  
         db.commit()
     agent = request.headers.get("user-agent", "unknown")[:200]
     seen = db.scalars(select(LoginEvent.user_agent).where(
@@ -195,5 +192,5 @@ app.include_router(account.router)
 app.include_router(admin.router)
 
 DIST = Path(__file__).parents[2] / "frontend" / "dist"
-if DIST.exists():  # production: one server, one origin
+if DIST.exists(): 
     app.mount("/", StaticFiles(directory=DIST, html=True))
