@@ -10,7 +10,6 @@ export async function api(path, options = {}) {
   return body;
 }
 
-// One refresh at a time, even across tabs: reusing an old token ends the session.
 export const refresh = () =>
   navigator.locks.request("refresh", () => api("/refresh", { method: "POST" }));
 
