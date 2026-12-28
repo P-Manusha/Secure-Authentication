@@ -1,4 +1,3 @@
-"""python check_email.py you@gmail.com  (checks your Brevo settings)"""
 import os
 import sys
 import urllib.error
