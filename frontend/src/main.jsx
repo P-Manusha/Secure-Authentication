@@ -3,8 +3,6 @@ import { createRoot } from "react-dom/client";
 import "./style.css";
 import { api, post, refresh } from "./api.js";
 import Dashboard from "./Dashboard.jsx";
-
-// Email links look like /#verify?email=..&code=..
 function readLink() {
   const [view, query] = location.hash.slice(1).split("?");
   if (!["verify", "reset"].includes(view)) return null;
