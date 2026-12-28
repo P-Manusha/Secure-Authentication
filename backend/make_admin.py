@@ -1,4 +1,3 @@
-"""python make_admin.py you@example.com [admin|manager|user]"""
 import sys
 
 from sqlalchemy import update
