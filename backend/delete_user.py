@@ -1,4 +1,3 @@
-"""Run from the backend folder: python delete_user.py you@example.com"""
 import sys
 
 from sqlalchemy import delete, select
