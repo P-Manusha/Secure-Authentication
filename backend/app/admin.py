@@ -39,7 +39,7 @@ def change_user(user_id: int, data: UserChange, request: Request,
     user = db.get(User, user_id)
     if user is None:
         raise HTTPException(404, "User not found")
-    if user.id == admin.id:  # so an admin cannot lock out the last admin (self)
+    if user.id == admin.id:  
         raise HTTPException(400, "You cannot change your own account")
     user.role, user.is_active = data.role, data.is_active
     revoke(db, LoginSession.user_id == user.id)
