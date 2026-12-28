@@ -36,7 +36,7 @@ class Code(Base):
     __tablename__ = "codes"
 
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
-    purpose: Mapped[str] = mapped_column(primary_key=True)  # "verify" or "reset"
+    purpose: Mapped[str] = mapped_column(primary_key=True) 
     code_hash: Mapped[str]
     created_at: Mapped[datetime]
     attempts: Mapped[int] = mapped_column(default=0)
@@ -65,7 +65,7 @@ class LoginEvent(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
-    status: Mapped[str]  # success, failed, blocked, unverified
+    status: Mapped[str]  
     user_agent: Mapped[str]
     ip: Mapped[str]
     at: Mapped[datetime]
